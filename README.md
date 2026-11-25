@@ -19,7 +19,7 @@ $$f(x) = x^2 - 4x + 3 = (x - 1)(x - 3) = (x - 2)^2 - 1$$
 
 ## Repository Contents
 
-- `M3_AnimationVideo_SingleVariableFunctions_E52B070657_Video.mp4` — Final 1080p (1920×1080, 30 fps, H.264 + AAC) animation video with synced voice-over narration and subtle ambient background pad.
+- `M3_AnimationVideo_SingleVariableFunctions_E52B070657_Video.mp4` — Final 1080p (1920×1080, 30 fps, H.264 + AAC) animation video with programmatic ambient background pad (no AI voiceover; see `narration_script.md` for live narration / custom recording).
 - `Storyboard_SingleVariableFunctions.pdf` — 6-scene storyboard table + learning objective.
 - `narration_script.md` — Complete scene-by-scene narration script with approximate timestamps.
 - `M3_AnimationVideo_SingleVariableFunctions_E52B070657_Code/`
@@ -65,5 +65,5 @@ python3 main.py --quality final
 ## Tools Used, Music Credit & AI Disclosure
 
 - **Animation & Math:** Manim Community Edition (`v0.22.1`), SymPy, NumPy, ReportLab, FFmpeg.
-- **Music Credit:** Ambient background pad synthesized programmatically using NumPy (`audio/ambient_pad.wav`) and mixed at `-25 dB` under the narration.
-- **AI Disclosure:** Script, narration text, and Manim code were generated with AI assistance (**Google Antigravity**); TTS voice by **macOS `say` (`Daniel`, en_GB)**; all mathematics verified with **SymPy** (`verify_math.py`) and by hand.
+- **Music Credit:** Ambient background pad synthesized programmatically using NumPy (`audio/ambient_pad.wav`) and mixed at `-14 dB` (no AI voiceover).
+- **AI Disclosure:** Script, narration text, and Manim code were generated with AI assistance (**Google Antigravity**); all mathematics verified with **SymPy** (`verify_math.py`) and by hand.

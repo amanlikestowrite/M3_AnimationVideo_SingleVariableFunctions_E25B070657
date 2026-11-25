@@ -102,16 +102,16 @@ class Scene06Summary(Scene):
         ref_l2 = make_text("• Course Textbook: Linear Algebra and Calculus (M3) [Course Reader Placeholder]", font_size=19, color=TEXT_PRIMARY)
 
         mus_hdr = make_text("MUSIC & AUDIO CREDIT", font_size=17, color=COLOR_OUTPUT, weight="BOLD")
-        mus_l1 = make_text("• Ambient background pad: synthesized programmatically with NumPy (−25 dB)", font_size=19, color=TEXT_PRIMARY)
+        mus_l1 = make_text("• Ambient background pad: synthesized programmatically with NumPy (no AI voiceover)", font_size=19, color=TEXT_PRIMARY)
 
         ai_hdr = make_text("AI ASSISTANCE DISCLOSURE", font_size=17, color=COLOR_INPUT, weight="BOLD")
         ai_l1 = make_text(
-            "Script, narration text and Manim code were generated with AI assistance (Google Antigravity);",
+            "Script and Manim code were generated with AI assistance (Google Antigravity);",
             font_size=18,
             color=TEXT_MUTED,
         )
         ai_l2 = make_text(
-            f"TTS voice by {TTS_ENGINE}; all mathematics verified with SymPy and by hand.",
+            "all mathematics verified with SymPy and by hand.",
             font_size=18,
             color=TEXT_MUTED,
         )

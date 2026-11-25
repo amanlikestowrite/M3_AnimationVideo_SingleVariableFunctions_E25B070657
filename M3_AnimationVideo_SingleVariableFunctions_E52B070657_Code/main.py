@@ -109,6 +109,7 @@ def mux_scene_audio(video_path: Path, narration_wav: Path, out_path: Path) -> No
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--quality", choices=["preview", "final"], default="final")
+    parser.add_argument("--with-voiceover", action="store_true", help="Include AI TTS voiceover (disabled by default)")
     parser.add_argument("--no-music", action="store_true")
     args = parser.parse_args()
 
@@ -116,23 +117,26 @@ def main() -> int:
     build_dir = media_dir / f"build_{args.quality}"
     build_dir.mkdir(parents=True, exist_ok=True)
 
-    muxed_clips: list[Path] = []
+    scene_clips: list[Path] = []
     for script_name, class_name, key in SCENES:
         raw_vid = render_scene(script_name, class_name, args.quality, media_dir)
-        narration_wav = AUDIO_DIR / f"{key}_narration.wav"
-        if not narration_wav.exists():
-            raise FileNotFoundError(f"Missing {narration_wav}. Run build_audio.py first.")
-        muxed_path = build_dir / f"{key}_muxed.mp4"
-        mux_scene_audio(raw_vid, narration_wav, muxed_path)
-        muxed_clips.append(muxed_path)
+        if args.with_voiceover:
+            narration_wav = AUDIO_DIR / f"{key}_narration.wav"
+            if not narration_wav.exists():
+                raise FileNotFoundError(f"Missing {narration_wav}. Run build_audio.py first.")
+            muxed_path = build_dir / f"{key}_muxed.mp4"
+            mux_scene_audio(raw_vid, narration_wav, muxed_path)
+            scene_clips.append(muxed_path)
+        else:
+            scene_clips.append(raw_vid)
 
     concat_list = build_dir / "concat.txt"
     concat_list.write_text(
-        "\n".join(f"file '{p.resolve()}'" for p in muxed_clips) + "\n",
+        "\n".join(f"file '{p.resolve()}'" for p in scene_clips) + "\n",
         encoding="utf-8",
     )
 
-    concat_mp4 = build_dir / "concat_voice_only.mp4"
+    concat_mp4 = build_dir / "concat_base.mp4"
     subprocess.run(
         [
             "ffmpeg",
@@ -158,7 +162,7 @@ def main() -> int:
     pad_wav = AUDIO_DIR / "ambient_pad.wav"
     total_dur = probe_duration(concat_mp4)
 
-    if not args.no_music and pad_wav.exists():
+    if not args.no_music and pad_wav.exists() and args.with_voiceover:
         subprocess.run(
             [
                 "ffmpeg",
@@ -170,6 +174,38 @@ def main() -> int:
                 "-filter_complex",
                 f"[1:a]volume={MUSIC_VOLUME_DB}dB,atrim=0:{total_dur:.4f}[bg];"
                 f"[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                "-map",
+                "0:v:0",
+                "-map",
+                "[aout]",
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-movflags",
+                "+faststart",
+                str(final_out),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    elif not args.no_music and pad_wav.exists():
+        # Music-only track (no AI voiceover)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(concat_mp4),
+                "-i",
+                str(pad_wav),
+                "-filter_complex",
+                f"[1:a]volume=-14dB,atrim=0:{total_dur:.4f}[aout]",
                 "-map",
                 "0:v:0",
                 "-map",
