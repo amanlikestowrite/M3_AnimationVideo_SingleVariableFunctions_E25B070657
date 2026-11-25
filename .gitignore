@@ -1,0 +1,11 @@
+# Python & Manim build caches
+__pycache__/
+*.py[cod]
+*$py.class
+media/
+audio/
+preview_lowres.mp4
+.DS_Store
+
+# Keep the final deliverable MP4 tracked in Git!
+!M3_AnimationVideo_SingleVariableFunctions_E52B070657_Video.mp4
