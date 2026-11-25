@@ -1,6 +1,6 @@
 # Narration Script — Single-Variable Functions & Graphs
 
-**Student:** Aman Sharma (`E52B070657`)  
+**Student:** Aman Sharma (`E25B070657`)  
 **Course:** Linear Algebra and Calculus (M3)  
 **Target Duration:** ~5:00–5:15 (300–315 s)  
 **Voice Engine:** macOS `say` (Voice: `Daniel`, rate 166 wpm)

@@ -1,7 +1,7 @@
 # Single-Variable Functions & Graphs — M3 Internal Assessment (Animation Video)
 
 **Student:** Aman Sharma  
-**URN:** `E52B070657`  
+**URN:** `E25B070657`  
 **Course:** Linear Algebra and Calculus (M3) • Project Option 1: Animation Video
 
 ---
@@ -19,10 +19,10 @@ $$f(x) = x^2 - 4x + 3 = (x - 1)(x - 3) = (x - 2)^2 - 1$$
 
 ## Repository Contents
 
-- `M3_AnimationVideo_SingleVariableFunctions_E52B070657_Video.mp4` — Final 1080p (1920×1080, 30 fps, H.264 + AAC) animation video with programmatic ambient background pad (no AI voiceover; see `narration_script.md` for live narration / custom recording).
+- `M3_AnimationVideo_SingleVariableFunctions_E25B070657_Video.mp4` — Final 1080p (1920×1080, 30 fps, H.264 + AAC) animation video with programmatic ambient background pad (no AI voiceover; see `narration_script.md` for live narration / custom recording).
 - `Storyboard_SingleVariableFunctions.pdf` — 6-scene storyboard table + learning objective.
 - `narration_script.md` — Complete scene-by-scene narration script with approximate timestamps.
-- `M3_AnimationVideo_SingleVariableFunctions_E52B070657_Code/`
+- `M3_AnimationVideo_SingleVariableFunctions_E25B070657_Code/`
   - `config.py` — Student metadata, colour palette, typography, worked-example constants, and TTS settings.
   - `helpers.py` — Reusable Manim builders (`build_function_machine`, `build_coordinate_axes`, `sync_wait`, etc.).
   - `verify_math.py` — SymPy script verifying factoring, completing the square, table values, roots, y-intercept, vertex, symmetry, domain/range, and monotonicity.
@@ -44,7 +44,7 @@ $$f(x) = x^2 - 4x + 3 = (x - 1)(x - 3) = (x - 2)^2 - 1$$
 
 ### Exact Commands
 ```bash
-cd M3_AnimationVideo_SingleVariableFunctions_E52B070657_Code
+cd M3_AnimationVideo_SingleVariableFunctions_E25B070657_Code
 pip install -r requirements.txt
 
 # 1. Verify all mathematics with SymPy
